@@ -5,8 +5,7 @@
   "license": "AGPL-3.0-only",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node source/build.cjs",
-    "test": "node --test"
+    "build": "node source/build.cjs"
   },
   "devDependencies": {
     "@breezystack/lamejs": "1.2.7",

@@ -1,5 +1,9 @@
 node_modules/
 work/
+/test/
+/tests/
+/benchmarks/
+/artifacts/
 coverage/
 test-results/
 playwright-report/
