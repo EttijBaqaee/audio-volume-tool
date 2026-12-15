@@ -3,7 +3,6 @@
 let originalChannels = null;
 let originalSampleRate = 44100;
 let generation = 0;
-const pauseWorker = () => new Promise(resolve => setTimeout(resolve, 0));
 self.onmessage = async function (event) {
   const data = event.data;
   const id = data.id;
@@ -13,10 +12,22 @@ self.onmessage = async function (event) {
     return;
   }
   const token = ++generation;
+  let lastYield = performance.now(), lastProgress = -1;
   const hooks = {
-    yield: pauseWorker,
+    async yield() {
+      // Let cancellation through without paying a timer delay for every block.
+      if (performance.now() - lastYield < 12) return;
+      if (self.scheduler?.yield) await self.scheduler.yield();
+      else await new Promise(resolve => setTimeout(resolve, 0));
+      lastYield = performance.now();
+    },
     cancelled: () => token !== generation,
-    progress: value => self.postMessage({ id, type: 'progress', value })
+    progress(value) {
+      const percent = Math.round(value);
+      if (percent === lastProgress) return;
+      lastProgress = percent;
+      self.postMessage({ id, type: 'progress', value: percent });
+    }
   };
   try {
     if (data.op === 'load') {

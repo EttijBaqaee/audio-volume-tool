@@ -1,34 +1,29 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 const fs = require('node:fs');
 const path = require('node:path');
-const here = __dirname;
-const read = name => fs.readFileSync(path.join(here, name), 'utf8');
+const { gzipSync } = require('node:zlib');
+const { createHash } = require('node:crypto');
+const { version } = require('../package.json');
+const output = path.resolve(process.argv[2] || path.join(__dirname, '../index.html'));
+const read = name => fs.readFileSync(path.resolve(__dirname, name), 'utf8').replace(/\r\n?/g, '\n');
 const script = source => source.replace(/<\/script/gi, '<\\/script');
-const output = path.resolve(process.argv[2] || path.join(here, '../index.html'));
-const lame = read('vendor/lame.min.js');
-const core = read('vendor/ffmpeg-core.js');
-const wasmPath = path.join(here, 'vendor/ffmpeg-core.wasm');
-let wasm;
-if (fs.existsSync(wasmPath)) wasm = fs.readFileSync(wasmPath).toString('base64');
-else {
-  // The distributed HTML already contains the unchanged 32 MB binary.
-  // Reuse it when rebuilding to keep the source package compact.
-  const previous = fs.readFileSync(output, 'utf8');
-  const embedded = previous.match(/id="audio-decoder-wasm">([A-Za-z0-9+/=]+)<\/script>/);
-  if (!embedded) throw new Error('找不到内置解码器，请保留原始 index.html，或在 source/vendor 中提供 ffmpeg-core.wasm。');
-  wasm = embedded[1];
-}
-let html = read('template.html');
-const replacements = {
-  '/*__CSS__*/': read('styles.css'),
-  '/*__THEME__*/': script(read('theme.js')),
-  '/*__I18N__*/': script(read('i18n.js')),
-  '/*__DSP__*/': script(read('dsp.js')),
-  '/*__WORKER__*/': script(read('dsp.js') + '\n' + lame + '\n' + read('worker.js')),
-  '/*__DECODER__*/': script(core + '\n' + read('decoder.js')),
-  '/*__WASM__*/': wasm,
-  '/*__APP__*/': script(read('app.js'))
+const hash = content => `'sha256-${createHash('sha256').update(content).digest('base64')}'`;
+const wasm = fs.readFileSync(require.resolve('@ffmpeg/core/wasm'));
+const parts = {
+  VERSION: version,
+  CSS: read('styles.css'),
+  THEME: script(read('theme.js')),
+  I18N: script(read('i18n.js')),
+  APP: script(read('app.js')),
+  WORKER: script([read('dsp.js'), read(require.resolve('@breezystack/lamejs')), read('worker.js')].join('\n')),
+  DECODER: script([read(require.resolve('@ffmpeg/core')), read('decoder.js')].join('\n')),
+  WASM: gzipSync(wasm, { level: 9 }).toString('base64')
 };
-for (const [marker, replacement] of Object.entries(replacements)) html = html.replace(marker, () => replacement);
+parts.SCRIPTS = [parts.THEME, parts.I18N, parts.APP].map(hash).join(' ');
+parts.STYLE = hash(parts.CSS);
+const html = read('template.html').replace(/\/\*__([A-Z0-9_]+)__\*\//g, (_, name) => {
+  if (!Object.hasOwn(parts, name)) throw new Error(`Unknown template marker: ${name}`);
+  return parts[name];
+});
 fs.writeFileSync(output, html, 'utf8');
-console.log(JSON.stringify({ output, bytes: Buffer.byteLength(html), embeddedWasmBytes: Buffer.from(wasm, 'base64').byteLength }));
+console.log(JSON.stringify({ output, version, bytes: Buffer.byteLength(html), wasmBytes: wasm.length }));

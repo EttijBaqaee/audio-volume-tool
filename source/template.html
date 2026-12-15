@@ -4,18 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="完全在浏览器本地完成音量增强和音量均衡。音频无需上传，支持试听及 MP3、WAV 导出，可离线使用。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data:; media-src blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="调整音量、均衡响度、突出人声，试听后导出 MP3 或 WAV。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src /*__SCRIPTS__*/ 'wasm-unsafe-eval'; style-src /*__STYLE__*/; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%230066cc'/%3E%3Cpath d='M9 16v8m7-14v20m8-17v14m7-9v4' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
-  <title>在线音频音量增强器 · 本地处理</title>
+  <title>在线音频音量增强器</title>
   <style>/*__CSS__*/</style>
   <script>/*__THEME__*/</script>
 </head>
 <body>
   <header class="header">
-    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m5-12v18m5-15v12m5-9v6m4-5v4"/></svg>在线音频音量增强器</h1>
-    <div class="header-info"><span>处理位置: <strong class="green">浏览器本地</strong></span><span>文件传输: <strong class="cyan">0 B</strong></span><span class="privacy-state"><span class="status-dot"></span>隐私保护已启用</span></div>
+    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m5-12v18m5-15v12m5-9v6m4-5v4"/></svg>在线音频音量增强器<small id="app-version" translate="no">v/*__VERSION__*/</small></h1>
+    <div class="header-info"><span class="privacy-state"><span class="status-dot"></span>浏览器本地处理 · 可离线使用</span></div>
   </header>
 
   <nav class="controls" aria-label="音频操作">
@@ -56,7 +56,7 @@
           <div class="chart-caption" id="waveform-caption">可点击波形定位试听位置</div>
         </section>
         <section class="chart-card file-card" aria-labelledby="input-title">
-          <div class="card-title"><h3 id="input-title">本地音频输入</h3><span class="micro-label green">NO UPLOAD</span></div>
+          <div class="card-title"><h3 id="input-title">本地音频输入</h3></div>
           <button type="button" id="drop-zone" class="drop-zone" aria-label="选择或拖入音频文件">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 7h16l9 9v25H12zM28 7v10h9M18 27v6m6-11v15m6-12v10"/></svg>
             <strong id="drop-title">拖放音频文件到这里</strong>
@@ -108,19 +108,17 @@
           <div class="export-controls"><label>输出格式 <select id="export-format"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label><label>音质 <select id="export-quality" aria-label="输出音质"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label><button id="export-button" type="button" class="primary push-right" disabled>↓ 处理并下载</button><button id="cancel-button" type="button" hidden>取消导出</button></div>
           <div class="progress-area" id="progress-area" hidden><progress id="export-progress" max="100" value="0" aria-label="导出进度"></progress><span id="progress-text">准备导出…</span></div>
           <div id="download-result" class="download-result" hidden><span class="green">✓ 文件已生成</span><a id="download-link" download>重新下载</a><span id="download-size" class="muted"></span></div>
-          <p class="small muted export-note" id="export-note">先选择音频，再试听或导出。导出文件直接保存到你的设备。</p>
+          <p class="small muted export-note" id="export-note">先选择音频，再试听或导出。</p>
         </div>
       </section>
       <section class="panel log-panel" aria-labelledby="log-title">
-        <div class="summary-bar"><h2 id="log-title">处理日志</h2><span class="small muted">仅在当前页面内保留</span><button id="clear-log" type="button" class="small-button push-right">清空日志</button></div>
+        <div class="summary-bar"><h2 id="log-title">处理日志</h2><button id="clear-log" type="button" class="small-button push-right">清空日志</button></div>
         <div class="log-scroll"><table class="log-table"><thead><tr><th>时间</th><th>状态</th><th>事件</th></tr></thead><tbody id="log-body" aria-live="polite" aria-relevant="additions"></tbody></table></div>
       </section>
     </div>
-    <p class="privacy-note"><span class="green">✓ 本地隐私模式</span>　音频只在当前浏览器内存中处理，不上传、不联网、不持久保存；关闭页面后自动释放。</p>
   </main>
-  <footer><span>在线音频音量增强器 · 音量调节 / 音量均衡</span><a href="https://github.com/EttijBaqaee/audio-volume-tool" target="_blank" rel="noopener noreferrer">源代码 · AGPL-3.0</a><span>纯静态 · 可离线使用 · 建议使用新版 Chrome / Edge / Firefox</span></footer>
+  <footer><span>在线音频音量增强器</span><a href="https://github.com/EttijBaqaee/audio-volume-tool" target="_blank" rel="noopener noreferrer">源代码 · AGPL-3.0</a></footer>
   <noscript>请启用 JavaScript。所有音频处理都在浏览器本地完成。</noscript>
-  <script>/*__DSP__*/</script>
   <script type="text/plain" id="audio-worker-source">/*__WORKER__*/</script>
   <script type="text/plain" id="audio-decoder-source">/*__DECODER__*/</script>
   <script type="text/plain" id="audio-decoder-wasm">/*__WASM__*/</script>

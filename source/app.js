@@ -2,13 +2,14 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const text = (element, value, literal = false) => window.AudioI18n.setText(element, value, literal);
   const state = {
     context: null, buffer: null, processed: null, inputAnalysis: null, outputAnalysis: null,
     fileName: '', fileSize: 0, loading: false, rendering: false, exporting: false,
     previewMode: 'processed', source: null, playing: false, offset: 0, startedAt: 0,
     raf: 0, playRevision: 0, loadRevision: 0, renderRevision: 0, exportRevision: 0,
-    downloadUrl: null, renderTimer: null, decoder: null, decoderReject: null, worker: null,
+    downloadUrl: null, renderTimer: null, abortDecode: null, worker: null,
     jobId: 0, jobs: new Map(), unavailable: false
   };
   const time = seconds => { if (!Number.isFinite(seconds)) return '--:--'; const s = Math.max(0, Math.floor(seconds)); return (Math.floor(s / 60)).toString().padStart(2, '0') + ':' + (s % 60).toString().padStart(2, '0'); };
@@ -56,7 +57,10 @@
     if (!state.context) { const AudioContextClass = window.AudioContext || window.webkitAudioContext; if (!AudioContextClass) throw new Error('当前浏览器不支持音频处理，请使用新版 Chrome、Edge 或 Firefox。'); state.context = new AudioContextClass(); }
     return state.context;
   }
-  function makeWorker(sourceId) { const url = URL.createObjectURL(new Blob([$(sourceId).textContent], { type: 'text/javascript' })); const worker = new Worker(url); URL.revokeObjectURL(url); return worker; }
+  function makeWorker(sourceId) {
+    const url = URL.createObjectURL(new Blob([$(sourceId).textContent], { type: 'text/javascript' }));
+    try { return new Worker(url); } finally { URL.revokeObjectURL(url); }
+  }
   function initWorker() {
     state.worker = makeWorker('audio-worker-source');
     state.worker.onmessage = event => {
@@ -72,7 +76,7 @@
     return new Promise((resolve, reject) => { const id = ++state.jobId; state.jobs.set(id, { resolve, reject, progress }); try { state.worker.postMessage({ id, op, ...payload }, transfer); } catch (error) { state.jobs.delete(id); reject(error); } });
   }
   function cancelJobs(clear = false) { if (state.worker) state.worker.postMessage({ op: clear ? 'clear' : 'cancel' }); for (const pending of state.jobs.values()) pending.reject(abortError()); state.jobs.clear(); }
-  function cancelDecoder() { if (state.decoder) { state.decoder.terminate(); state.decoder = null; } if (state.decoderReject) { state.decoderReject(abortError()); state.decoderReject = null; } }
+  function cancelDecoder() { state.abortDecode?.(); }
   function clearDownload() { if (state.downloadUrl) URL.revokeObjectURL(state.downloadUrl); state.downloadUrl = null; $('download-result').hidden = true; $('download-link').removeAttribute('href'); }
   function updateFile() {
     const buffer = state.buffer;
@@ -99,33 +103,40 @@
     text($(prefix + '-peak'), analysis ? db(analysis.peakDb) : '--');
     text($(prefix + '-rms'), analysis ? db(analysis.rmsDb) : '--');
     text($(prefix + '-peak-label'), analysis ? db(analysis.peakDb) + ' dBFS' : '-- dBFS');
-    $(prefix + '-meter').style.width = analysis ? AudioDSP.clamp((analysis.peakDb + 60) / 60 * 100, 0, 100) + '%' : '0%';
+    $(prefix + '-meter').style.width = analysis ? clamp((analysis.peakDb + 60) / 60 * 100, 0, 100) + '%' : '0%';
     $(kind === 'input' ? 'original-wave' : 'processed-wave').setAttribute('d', analysis ? wavePath(analysis.peaks) : '');
   }
-  async function fallbackDecode(arrayBuffer, fileName, revision) {
-    if (typeof WebAssembly === 'undefined') throw new Error('此格式需要 WebAssembly，本浏览器不支持，请使用新版浏览器。');
+  async function fallbackDecode(file, revision) {
+    if (typeof WebAssembly === 'undefined' || typeof DecompressionStream === 'undefined') throw new Error('请使用支持 WebAssembly 和 gzip 解压的新版浏览器。');
     setStatus('正在启动本地格式解码器…', 'busy'); log('原生解码不支持该格式，切换到内置本地解码器。');
-    await new Promise(resolve => setTimeout(resolve, 0));
+    const bytes = await file.arrayBuffer();
     if (revision !== state.loadRevision) throw abortError();
-    const encoded = $('audio-decoder-wasm').textContent.trim();
-    const raw = atob(encoded), wasm = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; i++) wasm[i] = raw.charCodeAt(i);
-    const decoder = makeWorker('audio-decoder-source'); state.decoder = decoder;
-    return new Promise((resolve, reject) => {
-      state.decoderReject = reject;
-      const cleanup = () => { decoder.terminate(); if (state.decoder === decoder) state.decoder = null; state.decoderReject = null; };
-      decoder.onmessage = event => {
-        if (revision !== state.loadRevision) { cleanup(); reject(abortError()); return; }
-        const data = event.data;
-        if (data.type === 'status') setStatus(data.message, 'busy');
-        else if (data.type === 'progress') setStatus('正在本地解码 ' + Math.round(data.value) + '%', 'busy');
-        else if (data.type === 'error') { cleanup(); reject(new Error(data.message)); }
-        else if (data.type === 'complete') { const buffer = getContext().createBuffer(data.channels.length, data.channels[0].length, data.sampleRate); data.channels.forEach((channel, i) => buffer.copyToChannel(channel, i)); cleanup(); log('内置解码完成，未发生网络传输。', '完成'); resolve(buffer); }
-      };
-      decoder.onerror = event => { cleanup(); event.preventDefault(); reject(new Error('本地解码器启动失败，或设备内存不足。请使用新版浏览器并重试。')); };
-      const extension = fileName.split('.').pop().toLowerCase();
-      decoder.postMessage({ bytes: arrayBuffer, wasm: wasm.buffer, extension }, [arrayBuffer, wasm.buffer]);
-    });
+    const decoder = makeWorker('audio-decoder-source');
+    let timer;
+    try {
+      const result = await new Promise((resolve, reject) => {
+        state.abortDecode = () => reject(abortError());
+        timer = setTimeout(() => reject(new Error('解码超时，请选择较短的音频。')), 120000);
+        decoder.onmessage = ({ data }) => {
+          if (revision !== state.loadRevision) return reject(abortError());
+          if (data.type === 'status') setStatus(data.message, 'busy');
+          else if (data.type === 'progress') setStatus('正在本地解码 ' + Math.round(data.value) + '%', 'busy');
+          else if (data.type === 'error') reject(new Error(data.message));
+          else if (data.type === 'complete') resolve(data);
+        };
+        decoder.onerror = event => { event.preventDefault(); reject(new Error('本地解码器启动失败，或设备内存不足。请使用新版浏览器并重试。')); };
+        const extension = file.name.match(/\.([a-z0-9]{1,12})$/i)?.[1] || 'audio';
+        decoder.postMessage({ bytes, extension, gzip: $('audio-decoder-wasm').textContent }, [bytes]);
+      });
+      const buffer = getContext().createBuffer(result.channels.length, result.channels[0].length, result.sampleRate);
+      result.channels.forEach((channel, i) => buffer.copyToChannel(channel, i));
+      log('内置解码完成。', '完成');
+      return buffer;
+    } finally {
+      clearTimeout(timer);
+      decoder.terminate();
+      state.abortDecode = null;
+    }
   }
   function beginLoad() {
     const revision = ++state.loadRevision; ++state.renderRevision; ++state.exportRevision;
@@ -149,7 +160,7 @@
     state.inputAnalysis = result.analysis; state.loading = false;
     updateFile(); updateAnalysis('input', result.analysis); updateControls();
     log('已载入 ' + name + '，时长 ' + time(buffer.duration) + '，' + buffer.sampleRate + ' Hz。', '完成');
-    text($('export-note'), '试听音量与系统音量有关，请先从较低的设备音量开始。');
+    text($('export-note'), '切换原始音频和处理后音频，对比音量。');
     scheduleRender(true);
   }
   async function loadFile(file) {
@@ -160,8 +171,8 @@
     try {
       const data = await file.arrayBuffer(); if (revision !== state.loadRevision) return;
       let buffer;
-      try { buffer = await getContext().decodeAudioData(data.slice(0)); }
-      catch (error) { if (revision !== state.loadRevision) return; buffer = await fallbackDecode(data, file.name, revision); }
+      try { buffer = await getContext().decodeAudioData(data); }
+      catch (error) { if (revision !== state.loadRevision) return; buffer = await fallbackDecode(file, revision); }
       await adoptBuffer(buffer, file.name, file.size, revision);
     } catch (error) {
       if (revision !== state.loadRevision || error.name === 'AbortError') return;
@@ -172,11 +183,11 @@
     ++state.loadRevision; ++state.renderRevision; ++state.exportRevision;
     clearTimeout(state.renderTimer); stopPlayback(false); cancelJobs(true); cancelDecoder(); clearDownload();
     Object.assign(state, { buffer: null, processed: null, inputAnalysis: null, outputAnalysis: null, loading: false, rendering: false, exporting: false, offset: 0, fileName: '', fileSize: 0 });
-    $('file-input').value = ''; text($('file-state'), '等待载入音频'); text($('level-note'), '载入后自动分析，调整后自动更新。'); $('progress-area').hidden = true; text($('export-note'), '先选择音频，再试听或导出。导出文件直接保存到你的设备。');
-    updateFile(); updateAnalysis('input', null); updateAnalysis('output', null); updateControls(); setStatus('系统就绪'); log('已释放当前音频与导出文件的内存。');
+    $('file-input').value = ''; text($('file-state'), '等待载入音频'); text($('level-note'), '载入后自动分析，调整后自动更新。'); $('progress-area').hidden = true; text($('export-note'), '先选择音频，再试听或导出。');
+    updateFile(); updateAnalysis('input', null); updateAnalysis('output', null); updateControls(); setStatus('系统就绪'); log('已清空音频。');
   }
   function setGain(value) {
-    value = AudioDSP.clamp(Math.round(Number(value) || 100), 50, 400);
+    value = clamp(Math.round(Number(value) || 100), 50, 400);
     $('gain-range').value = value; $('gain-number').value = value;
     const gainDb = 20 * Math.log10(value / 100);
     text($('gain-display'), value + '%'); text($('gain-db'), (gainDb > 0 ? '+' : '') + gainDb.toFixed(2) + ' dB');
@@ -209,7 +220,7 @@
       log('效果已更新：音量 ' + (selected.boostEnabled ? Math.round(selected.gain * 100) + '%' : '关闭') + '，均衡 ' + (selected.balanceEnabled ? ({ gentle: '轻柔', standard: '标准', strong: '明显' }[selected.balanceStrength]) : '关闭') + '，人声 ' + (selected.voiceEnabled ? '开启' : '关闭') + '，输出峰值 ' + db(result.analysis.peakDb) + ' dBFS。', '完成');
     } catch (error) { if (revision !== state.renderRevision || error.name === 'AbortError') return; state.rendering = false; updateControls(); text($('file-state'), '处理失败'); report(error); }
   }
-  function position() { return state.buffer ? AudioDSP.clamp(state.playing ? state.context.currentTime - state.startedAt : state.offset, 0, state.buffer.duration) : 0; }
+  function position() { return state.buffer ? clamp(state.playing ? state.context.currentTime - state.startedAt : state.offset, 0, state.buffer.duration) : 0; }
   function paintPlayback() {
     const current = position(), duration = state.buffer ? state.buffer.duration : 0;
     text($('play-time'), time(current) + ' / ' + time(duration));
@@ -236,7 +247,7 @@
     } catch (error) { state.playing = false; updateControls(); report(error); }
   }
   function setPreviewMode(mode) { const playing = state.playing; stopPlayback(true); state.previewMode = mode; updateControls(); if (playing) startPlayback(); }
-  function seek(fraction) { if (!state.buffer) return; const playing = state.playing; stopPlayback(false); state.offset = AudioDSP.clamp(fraction, 0, 1) * state.buffer.duration; paintPlayback(); if (playing) startPlayback(); }
+  function seek(fraction) { if (!state.buffer) return; const playing = state.playing; stopPlayback(false); state.offset = clamp(fraction, 0, 1) * state.buffer.duration; paintPlayback(); if (playing) startPlayback(); }
   async function exportAudio() {
     if (!state.processed || state.rendering || state.exporting) return;
     const revision = ++state.exportRevision;
@@ -304,7 +315,7 @@
   $('clear-log').addEventListener('click', () => { $('log-body').replaceChildren(); log('日志已清空。'); });
   window.addEventListener('pagehide', () => { stopPlayback(false); cancelDecoder(); if (state.worker) state.worker.terminate(); clearDownload(); if (state.context) state.context.close(); state.buffer = null; state.processed = null; });
   window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
-  try { initWorker(); log('系统就绪。选择音频后即可增强或均衡音量。'); log('本地隐私模式已启用，页面禁止联网请求。', '完成'); }
+  try { initWorker(); log('系统就绪。选择音频后即可增强或均衡音量。'); }
   catch (error) { state.unavailable = true; report(new Error('当前浏览器不支持本地处理线程，请使用新版 Chrome、Edge 或 Firefox。')); }
   updateControls();
 })();

@@ -79,7 +79,7 @@
     const gain = settings.boostEnabled === false ? 1 : clamp(Number(settings.gain) || 1, .5, 4);
     const frame = Math.max(1, Math.round(sampleRate * .02));
     const count = Math.ceil(n / frame);
-    const gainDb = new Float32Array(count);
+    const gainDb = settings.balanceEnabled ? new Float32Array(count) : null;
     let lastProgress = 0;
     const notify = value => { lastProgress = Math.max(lastProgress, value); if (hooks.progress) hooks.progress(lastProgress); };
     const pause = hooks.yield || (() => Promise.resolve());
@@ -119,10 +119,12 @@
       check();
       const end = Math.min(n, start + 32768);
       for (let i = start; i < end; i++) {
-        const b = Math.min(count - 1, Math.floor(i / frame));
-        const mix = (i % frame) / frame;
-        const correctionDb = gainDb[b] + (gainDb[Math.min(count - 1, b + 1)] - gainDb[b]) * mix;
-        const multiplier = gain * Math.pow(10, correctionDb / 20);
+        let multiplier = gain;
+        if (gainDb) {
+          const b = Math.floor(i / frame), mix = (i % frame) / frame;
+          const correctionDb = gainDb[b] + (gainDb[Math.min(count - 1, b + 1)] - gainDb[b]) * mix;
+          multiplier *= Math.pow(10, correctionDb / 20);
+        }
         for (let c = 0; c < channels.length; c++) {
           const sample = channels[c][i];
           output[c][i] = Number.isFinite(sample) ? sample * multiplier : 0;
