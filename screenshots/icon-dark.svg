@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="volume-lift-dark-title">
+  <title id="volume-lift-dark-title">音量增强 · Volume Lift</title>
+  <rect width="64" height="64" rx="17" fill="#438dee"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#103882"/>
+  <g fill="#f3f9ff">
+    <rect x="8" y="24" width="8" height="16" rx="4"/>
+    <rect x="20" y="16" width="8" height="32" rx="4"/>
+    <rect x="32" y="8" width="8" height="11" rx="4"/>
+    <rect x="32" y="45" width="8" height="11" rx="4"/>
+  </g>
+  <g fill="#5bffe1">
+    <rect x="33" y="28" width="26" height="8" rx="4"/>
+    <rect x="42" y="20" width="8" height="24" rx="4"/>
+  </g>
+</svg>

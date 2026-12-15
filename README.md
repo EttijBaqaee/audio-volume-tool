@@ -1,23 +1,31 @@
-# <img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /> 在线音频音量增强器 · 1.0.0
+# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> 在线音频音量增强器 · 1.0.1
 
 [![简体中文](https://img.shields.io/badge/简体中文-当前页面-blue)](README.md) [![English](https://img.shields.io/badge/English-Readme-lightgrey)](README.en.md)
 
 在线音频音量增强器是一款可以离线使用的单文件工具。录音整体偏轻时，可以提高整段音量；两位说话人的音量相差太大时，可以单独开启均衡。用浏览器打开，试听满意后即可导出 MP3 或 WAV。
 
-**[下载单文件 HTML（v1.0.0，14.05 MB）](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.0/audio-volume-tool-v1.0.0.html)** · [所有版本](https://github.com/EttijBaqaee/audio-volume-tool/releases)
+**[下载单文件 HTML（v1.0.1，14.05 MB）](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.1/audio-volume-tool-v1.0.1.html)** · [所有版本](https://github.com/EttijBaqaee/audio-volume-tool/releases)
 
 - **整段音量调节**：在 50%–400% 之间调整增益，默认开启峰值保护。
 - **音量均衡**：轻柔、标准、明显三档，缩小轻声和大声片段之间的差距。
 - **突出人声**：减轻低频轰鸣，让课程、采访或会议录音中的语音更清楚。
-- **对比试听**：点击波形定位，切换原始与处理后音频，对照峰值和 RMS 电平。
+- **对比试听**：点击或拖动波形定位，切换原始与处理后音频，对照峰值和 RMS 电平。
 - **离线使用**：解码器和编码器均内嵌在单个 HTML 中，支持中英文和明暗主题。
 
 **快速导航**
 
-- **了解项目**：[更新说明](#release-1-0-0) · [界面预览](#section-1)
+- **了解项目**：[更新说明](#release-1-0-1) · [界面预览](#section-1)
 - **使用工具**：[快速上手](#section-2) · [音量与人声设置](#section-3) · [格式与导出](#section-4)
 - **维护与排查**：[从源码构建](#section-5) · [常见问题](#section-6)
 - **项目条款**：[开源许可](#section-7) · [隐私说明](#section-8) · [免责声明](#section-9)
+
+<a id="release-1-0-1"></a>
+
+## 1.0.1 更新说明
+
+- **波形拖动定位**：用鼠标或手指拖动播放头。播放中松手后从新位置继续，暂停时拖动不会自动播放。
+- **音量和导出**：音量按 1% 调节，修复输入值与实际增益不一致的问题。修复低采样率录音导出 MP3 时码率低于所选值的问题。
+- **显示与主题**：修复窄屏下音量分析卡片溢出，标题和标签页图标随明暗主题切换。
 
 <a id="release-1-0-0"></a>
 
@@ -43,7 +51,7 @@
 
 1. 在 [Releases](https://github.com/EttijBaqaee/audio-volume-tool/releases) 下载以 `.html` 结尾的附件，用新版浏览器打开。直接使用无需安装 Node.js 或下载源码包。
 2. 拖入一个音频文件，或点击 **载入示例**。示例共 9 秒，前 3 秒较轻，中间 3 秒最响。
-3. 将输出音量设为 **100%**，勾选 **启用均衡**，选择 **标准**。点击波形，在 **原始音频** 和 **处理后音频** 之间切换，听听轻重片段的差别。
+3. 将输出音量设为 **100%**，勾选 **启用均衡**，选择 **标准**。点击或拖动波形，在 **原始音频** 和 **处理后音频** 之间切换，听听轻重片段的差别。
 4. 调整到合适的音量，选择输出格式和音质，点击 **处理并下载**。若浏览器未自动保存，点击 **重新下载**。
 
 <a id="section-3"></a>

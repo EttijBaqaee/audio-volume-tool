@@ -9,3 +9,7 @@
 .presets{grid-template-columns:repeat(5,minmax(0,1fr))}html[lang=en] .header-info{gap:12px}html[lang=en] .setting-note{line-height:1.65}html[lang=en] .settings-content{min-height:235px}html[lang=en] .presets button{white-space:normal}html[lang=en] .safety-row{flex-wrap:wrap}html[lang=en] .summary-bar>.small.muted{font-size:10px}@media(max-width:480px){.presets{grid-template-columns:repeat(3,minmax(0,1fr))}.range-labels{font-size:9px;gap:10px}.range-labels>span:last-child{text-align:right}html[lang=en] .header-info{flex-direction:column;gap:4px}}
 
 .voice-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-top:10px;padding:7px 0;border-bottom:1px solid var(--border-color)}.voice-row>.small{font-size:10px}.balance-description{margin:9px 0}
+
+#waveform-wrap{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#waveform-wrap:has(#playhead:not([hidden])){cursor:ew-resize}
+@media(max-width:480px){.chart-card.level-card{display:block;height:auto}.level-card .meter-label{margin-top:8px}.level-card .level-note{margin-top:10px}}

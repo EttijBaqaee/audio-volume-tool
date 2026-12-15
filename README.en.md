@@ -1,10 +1,10 @@
-# <img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /> Online Audio Volume Booster · 1.0.0
+# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> Online Audio Volume Booster · 1.0.1
 
 [![简体中文](https://img.shields.io/badge/简体中文-Readme-lightgrey)](README.md) [![English](https://img.shields.io/badge/English-Current-blue)](README.en.md)
 
 Online Audio Volume Booster is a single HTML file that works offline. Turn up an entire recording or even out the levels of two speakers. Compare the result with the original in your browser, then export an MP3 or WAV.
 
-**[Download the standalone HTML (v1.0.0, 14.05 MB)](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.0/audio-volume-tool-v1.0.0.html)** · [All releases](https://github.com/EttijBaqaee/audio-volume-tool/releases)
+**[Download the standalone HTML (v1.0.1, 14.05 MB)](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.1/audio-volume-tool-v1.0.1.html)** · [All releases](https://github.com/EttijBaqaee/audio-volume-tool/releases)
 
 - **Volume adjustment:** set the gain from 50% to 400%. Peak protection is on by default.
 - **Volume leveling:** choose Gentle, Standard, or Strong to reduce differences between quiet and loud passages.
@@ -14,10 +14,18 @@ Online Audio Volume Booster is a single HTML file that works offline. Turn up an
 
 **Quick navigation**
 
-- **Overview:** [Release notes](#release-1-0-0) · [Interface preview](#section-1)
+- **Overview:** [Release notes](#release-1-0-1) · [Interface preview](#section-1)
 - **Use the tool:** [Quick start](#section-2) · [Volume and voice settings](#section-3) · [Formats and export](#section-4)
 - **Maintenance:** [Build from source](#section-5) · [Troubleshooting](#section-6)
 - **Legal:** [License](#section-7) · [Privacy notice](#section-8) · [Disclaimer](#section-9)
+
+<a id="release-1-0-1"></a>
+
+## What's new in 1.0.1
+
+- **Waveform seeking:** drag with a mouse or finger. Release to resume at the new position, or stay paused if playback was paused.
+- **Volume and export:** volume now changes in 1% steps so the applied gain matches the number you enter. MP3 exports from low sample rates now use the selected bitrate.
+- **Layout and themes:** the level analysis fits narrow screens. The header and browser tab icons follow the active theme.
 
 <a id="release-1-0-0"></a>
 
@@ -43,7 +51,7 @@ Online Audio Volume Booster is a single HTML file that works offline. Turn up an
 
 1. Download the `.html` asset from [Releases](https://github.com/EttijBaqaee/audio-volume-tool/releases) and open it in a modern browser. You don't need Node.js or the source archive.
 2. Drop one audio file onto the page or select **Load demo**. The nine-second demo starts quietly and is loudest in the middle three seconds.
-3. Set the volume to **100%**, select **Enable leveling**, and choose **Standard**. Click the waveform to seek. Switch between **Original audio** and **Processed audio** to hear how the quiet and loud passages change.
+3. Set the volume to **100%**, select **Enable leveling**, and choose **Standard**. Click or drag the waveform to seek. Switch between **Original audio** and **Processed audio** to hear how the quiet and loud passages change.
 4. Adjust the volume to taste, select the format and quality, then choose **Process & download**. If the download doesn't start, select **Download again**.
 
 <a id="section-3"></a>

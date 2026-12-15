@@ -7,14 +7,14 @@
   <meta name="description" content="调整音量、均衡响度、突出人声，试听后导出 MP3 或 WAV。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src /*__SCRIPTS__*/ 'wasm-unsafe-eval'; style-src /*__STYLE__*/; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%230066cc'/%3E%3Cpath d='M9 16v8m7-14v20m8-17v14m7-9v4' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" data-light="/*__ICON_LIGHT__*/" data-dark="/*__ICON_DARK__*/">
   <title>在线音频音量增强器</title>
   <style>/*__CSS__*/</style>
   <script>/*__THEME__*/</script>
 </head>
 <body>
   <header class="header">
-    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m5-12v18m5-15v12m5-9v6m4-5v4"/></svg>在线音频音量增强器<small id="app-version" translate="no">v/*__VERSION__*/</small></h1>
+    <h1><img id="app-icon" width="24" height="24" alt="">在线音频音量增强器<small id="app-version" translate="no">v/*__VERSION__*/</small></h1>
     <div class="header-info"><span class="privacy-state"><span class="status-dot"></span>浏览器本地处理 · 可离线使用</span></div>
   </header>
 
@@ -53,7 +53,7 @@
             <span class="waveform-empty" id="waveform-empty">选择音频后显示波形</span>
           </div>
           <div class="axis-labels"><span id="axis-start">00:00</span><span id="axis-mid">--:--</span><span id="axis-end">--:--</span></div>
-          <div class="chart-caption" id="waveform-caption">可点击波形定位试听位置</div>
+          <div class="chart-caption" id="waveform-caption">点击或拖动波形定位试听位置</div>
         </section>
         <section class="chart-card file-card" aria-labelledby="input-title">
           <div class="card-title"><h3 id="input-title">本地音频输入</h3></div>
@@ -80,7 +80,7 @@
         <div class="summary-bar"><h2 id="gain-title" class="blue">音量调节</h2><span class="small muted">降低或增强整段音频的音量</span><label class="switch-label push-right"><input id="boost-enabled" type="checkbox" checked>启用调节</label></div>
         <div class="panel-content settings-content">
           <div class="setting-label"><label for="gain-range">输出音量</label><strong class="gain-value blue"><span id="gain-display">150%</span> <small id="gain-db">+3.52 dB</small></strong></div>
-          <div class="range-row"><input id="gain-range" type="range" min="50" max="400" step="5" value="150" aria-label="输出音量百分比"><label class="number-field"><input id="gain-number" type="number" min="50" max="400" step="5" value="150" aria-label="输入输出音量百分比"><span>%</span></label></div>
+          <div class="range-row"><input id="gain-range" type="range" min="50" max="400" step="1" value="150" aria-label="输出音量百分比"><label class="number-field"><input id="gain-number" type="number" min="50" max="400" step="1" value="150" aria-label="输入输出音量百分比"><span>%</span></label></div>
           <div class="range-labels"><span>50% 最小音量</span><span>100% 原音量 · 400% 最大增强</span></div>
           <div class="presets" role="group" aria-label="音量调节预设"><button type="button" data-gain="50" aria-pressed="false">减半 <strong>50%</strong></button><button type="button" data-gain="100" aria-pressed="false">原音 <strong>100%</strong></button><button type="button" data-gain="150" class="selected" aria-pressed="true">适中 <strong>150%</strong></button><button type="button" data-gain="200" aria-pressed="false">强力 <strong>200%</strong></button><button type="button" data-gain="300" aria-pressed="false">极强 <strong>300%</strong></button></div>
           <p class="small muted setting-note">100% 保持原音量，低于 100% 降低音量，高于 100% 增强音量。可与音量均衡同时使用。</p>

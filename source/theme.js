@@ -10,6 +10,10 @@
   function apply() {
     document.documentElement.dataset.theme = mode === 'auto' ? (media && media.matches ? 'dark' : 'light') : mode;
     document.documentElement.dataset.themeMode = mode;
+    const favicon = document.querySelector('link[rel="icon"]');
+    favicon.href = favicon.dataset[document.documentElement.dataset.theme];
+    const icon = document.getElementById('app-icon');
+    if (icon) icon.src = favicon.href;
     const control = document.getElementById('theme-mode');
     if (control) control.value = mode;
   }

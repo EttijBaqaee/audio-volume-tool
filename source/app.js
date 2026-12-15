@@ -8,7 +8,7 @@
     context: null, buffer: null, processed: null, inputAnalysis: null, outputAnalysis: null,
     fileName: '', fileSize: 0, loading: false, rendering: false, exporting: false,
     previewMode: 'processed', source: null, playing: false, offset: 0, startedAt: 0,
-    raf: 0, playRevision: 0, loadRevision: 0, renderRevision: 0, exportRevision: 0,
+    raf: 0, scrub: null, playRevision: 0, loadRevision: 0, renderRevision: 0, exportRevision: 0,
     downloadUrl: null, renderTimer: null, abortDecode: null, worker: null,
     jobId: 0, jobs: new Map(), unavailable: false
   };
@@ -48,7 +48,7 @@
     $('mode-original').disabled = !loaded;
     $('mode-processed').disabled = !loaded || !state.processed || state.rendering;
     $('seek-range').disabled = !loaded;
-    $('export-button').disabled = !loaded || !state.processed || state.rendering || state.exporting || state.loading;
+    $('export-button').disabled = locked || !loaded || !state.processed || state.rendering || state.loading;
     $('cancel-button').hidden = !state.exporting;
     $('export-button').hidden = state.exporting;
     for (const mode of ['original', 'processed']) { $('mode-' + mode).classList.toggle('selected', state.previewMode === mode); $('mode-' + mode).setAttribute('aria-pressed', String(state.previewMode === mode)); }
@@ -73,6 +73,7 @@
     state.worker.onerror = event => { const error = new Error('本地音频处理线程异常，请重新打开页面。'); for (const pending of state.jobs.values()) pending.reject(error); state.jobs.clear(); report(error); state.unavailable = true; updateControls(); event.preventDefault(); };
   }
   function job(op, payload, progress, transfer = []) {
+    if (state.unavailable) return Promise.reject(new Error('本地音频处理线程异常，请重新打开页面。'));
     return new Promise((resolve, reject) => { const id = ++state.jobId; state.jobs.set(id, { resolve, reject, progress }); try { state.worker.postMessage({ id, op, ...payload }, transfer); } catch (error) { state.jobs.delete(id); reject(error); } });
   }
   function cancelJobs(clear = false) { if (state.worker) state.worker.postMessage({ op: clear ? 'clear' : 'cancel' }); for (const pending of state.jobs.values()) pending.reject(abortError()); state.jobs.clear(); }
@@ -164,7 +165,7 @@
     scheduleRender(true);
   }
   async function loadFile(file) {
-    if (!file || state.exporting) return;
+    if (!file || state.exporting || state.unavailable) return;
     if (file.size > 100 * 1048576) { report(new Error('文件超过 100 MB 上限，请选择较小的音频。')); return; }
     if (!file.size) { report(new Error('文件为空，请选择有效的音频文件。')); return; }
     const revision = beginLoad();
@@ -187,7 +188,7 @@
     updateFile(); updateAnalysis('input', null); updateAnalysis('output', null); updateControls(); setStatus('系统就绪'); log('已清空音频。');
   }
   function setGain(value) {
-    value = clamp(Math.round(Number(value) || 100), 50, 400);
+    value = clamp(Math.round(value === '' ? 100 : Number(value)), 50, 400);
     $('gain-range').value = value; $('gain-number').value = value;
     const gainDb = 20 * Math.log10(value / 100);
     text($('gain-display'), value + '%'); text($('gain-db'), (gainDb > 0 ? '+' : '') + gainDb.toFixed(2) + ' dB');
@@ -230,11 +231,13 @@
     if (state.playing) state.raf = requestAnimationFrame(paintPlayback);
   }
   function stopPlayback(preserve = true) {
+    state.scrub = null;
     ++state.playRevision; const current = preserve ? position() : 0;
     if (state.source) { const source = state.source; state.source = null; source.onended = null; try { source.stop(); } catch (error) {} source.disconnect(); }
     state.playing = false; state.offset = current; cancelAnimationFrame(state.raf); paintPlayback(); updateControls();
   }
   async function startPlayback() {
+    state.scrub = null;
     const buffer = state.previewMode === 'original' ? state.buffer : state.processed; if (!buffer || state.loading) return;
     const revision = ++state.playRevision;
     try {
@@ -244,12 +247,36 @@
       state.source = source; state.startedAt = context.currentTime - state.offset; state.playing = true;
       source.onended = () => { if (state.source !== source) return; state.source = null; source.disconnect(); state.playing = false; state.offset = 0; cancelAnimationFrame(state.raf); paintPlayback(); updateControls(); };
       source.start(0, state.offset); updateControls(); paintPlayback();
-    } catch (error) { state.playing = false; updateControls(); report(error); }
+    } catch (error) { if (revision === state.playRevision) { stopPlayback(true); report(error); } }
   }
   function setPreviewMode(mode) { const playing = state.playing; stopPlayback(true); state.previewMode = mode; updateControls(); if (playing) startPlayback(); }
-  function seek(fraction) { if (!state.buffer) return; const playing = state.playing; stopPlayback(false); state.offset = clamp(fraction, 0, 1) * state.buffer.duration; paintPlayback(); if (playing) startPlayback(); }
+  function seek(fraction) {
+    if (!state.inputAnalysis) return;
+    const playing = state.playing;
+    stopPlayback(false);
+    state.offset = clamp(fraction, 0, 1) * state.buffer.duration;
+    paintPlayback();
+    if (playing && state.offset < state.buffer.duration) startPlayback();
+  }
+  // Preview the position while dragging. Recreate the one-shot audio source only on release.
+  const waveform = $('waveform-wrap');
+  function moveScrub(event) {
+    if (state.scrub?.id !== event.pointerId) return;
+    const rect = waveform.getBoundingClientRect();
+    if (!rect.width) return;
+    state.offset = clamp((event.clientX - rect.left) / rect.width, 0, 1) * state.buffer.duration;
+    paintPlayback();
+  }
+  function finishScrub(event) {
+    const scrub = state.scrub;
+    if (!scrub || scrub.id !== event.pointerId) return;
+    if (event.type === 'pointerup') moveScrub(event);
+    else { state.offset = scrub.offset; paintPlayback(); }
+    state.scrub = null;
+    if (scrub.resume && state.offset < state.buffer.duration) startPlayback();
+  }
   async function exportAudio() {
-    if (!state.processed || state.rendering || state.exporting) return;
+    if (!state.processed || state.rendering || state.exporting || state.unavailable) return;
     const revision = ++state.exportRevision;
     state.exporting = true; updateControls(); clearDownload();
     $('progress-area').hidden = false; $('export-progress').value = 0; text($('progress-text'), '准备导出…');
@@ -257,8 +284,12 @@
     setStatus('正在导出 ' + format.toUpperCase() + '…', 'busy'); log('开始本地编码 ' + format.toUpperCase() + '。');
     try {
       let buffer = state.processed;
-      if (format === 'mp3' && ![8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000].includes(buffer.sampleRate)) {
-        const offline = new OfflineAudioContext(buffer.numberOfChannels, Math.ceil(buffer.duration * 44100), 44100), source = offline.createBufferSource(); source.buffer = buffer; source.connect(offline.destination); source.start(); buffer = await offline.startRendering();
+      // Only MPEG-1 sample rates support all three selectable MP3 bitrates.
+      if (format === 'mp3' && ![32000, 44100, 48000].includes(buffer.sampleRate)) {
+        const frames = Math.ceil(buffer.duration * 44100);
+        if (frames * buffer.numberOfChannels * 4 > 384 * 1048576) throw new Error('转换采样率后音频过大，请改用 WAV 或分段导出。');
+        const offline = new OfflineAudioContext(buffer.numberOfChannels, frames, 44100), source = offline.createBufferSource();
+        source.buffer = buffer; source.connect(offline.destination); source.start(); buffer = await offline.startRendering();
         if (revision !== state.exportRevision) return; log('MP3 输出已转换为 44,100 Hz。', '提示');
       }
       const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c).slice());
@@ -303,7 +334,16 @@
   $('play-button').addEventListener('click', () => state.playing ? stopPlayback(true) : startPlayback()); $('stop-button').addEventListener('click', () => stopPlayback(false));
   $('mode-original').addEventListener('click', () => setPreviewMode('original')); $('mode-processed').addEventListener('click', () => setPreviewMode('processed'));
   $('seek-range').addEventListener('input', event => seek(Number(event.target.value) / 1000));
-  $('waveform-wrap').addEventListener('click', event => { const rect = $('waveform-wrap').getBoundingClientRect(); seek((event.clientX - rect.left) / rect.width); });
+  waveform.addEventListener('pointerdown', event => {
+    if (!state.inputAnalysis || !event.isPrimary || event.button !== 0 || state.scrub) return;
+    waveform.setPointerCapture(event.pointerId);
+    const resume = state.playing;
+    stopPlayback(true);
+    state.scrub = { id: event.pointerId, resume, offset: state.offset };
+    moveScrub(event);
+  });
+  waveform.addEventListener('pointermove', moveScrub);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) waveform.addEventListener(type, finishScrub);
   $('export-button').addEventListener('click', exportAudio); $('cancel-button').addEventListener('click', cancelExport);
   $('export-format').addEventListener('change', () => {
     $('export-quality').replaceChildren();

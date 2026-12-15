@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="调整音量、均衡响度、突出人声，试听后导出 MP3 或 WAV。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/huNRnC2yNT8vnW/2CWMQkA/0cLHuq8mOk4MiauYO/8=' 'sha256-A0fHrqSMi5unzodYwyB9mXArq54mnpKt7iTyIetyaZ8=' 'sha256-cPBMftwhecFpg34+ZtQspyhglEQ+gFfissaQyKURBfA=' 'wasm-unsafe-eval'; style-src 'sha256-f/kzI2Jk3D0Kcd++pPgXNmmkHgd3DPfapOs86thmjLQ='; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BIX0ZeHCcS+s+n/BjzbQGztg0QlHVvL+gySkyFyGfro=' 'sha256-aT9MtCFgitCyk9zBfY9JaMb+T0y2TEOdlUmbJThp5GY=' 'sha256-l7u7vvfhhV5KOW/jPlKm//26WpL2J08iagbkp+6EeBE=' 'wasm-unsafe-eval'; style-src 'sha256-s85nMjZy8sZFFln0X2XyDZ0MBNEpbfiX/Oslaz8gVUA='; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%230066cc'/%3E%3Cpath d='M9 16v8m7-14v20m8-17v14m7-9v4' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" data-light="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22volume-lift-light-title%22%3E%0A%20%20%3Ctitle%20id%3D%22volume-lift-light-title%22%3E%E9%9F%B3%E9%87%8F%E5%A2%9E%E5%BC%BA%20%C2%B7%20Volume%20Lift%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23154bcc%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23fff%22%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%2216%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%2232%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%2245%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20fill%3D%22%2373ffe3%22%3E%0A%20%20%20%20%3Crect%20x%3D%2233%22%20y%3D%2228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" data-dark="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22volume-lift-dark-title%22%3E%0A%20%20%3Ctitle%20id%3D%22volume-lift-dark-title%22%3E%E9%9F%B3%E9%87%8F%E5%A2%9E%E5%BC%BA%20%C2%B7%20Volume%20Lift%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23438dee%22%2F%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2215%22%20fill%3D%22%23103882%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23f3f9ff%22%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%2216%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%2232%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%2245%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20fill%3D%22%235bffe1%22%3E%0A%20%20%20%20%3Crect%20x%3D%2233%22%20y%3D%2228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
   <title>在线音频音量增强器</title>
   <style>/* SPDX-License-Identifier: AGPL-3.0-only */
 :root{color-scheme:light;--bg-color:#fff;--text-color:#333;--border-color:#ddd;--log-bg:#f5f5f5;--accent-blue:#0066cc;--accent-yellow:#b76b04;--accent-red:#dc3545;--accent-cyan:#0891b2;--status-green:#218639;--card-highlight:#fffbeb;--card-highlight-border:#f59e0b;--svg-grid:#e5e7eb;--muted:#777;--selection:#edf5ff;--track:#e8ebef}
@@ -20,6 +20,10 @@
 .presets{grid-template-columns:repeat(5,minmax(0,1fr))}html[lang=en] .header-info{gap:12px}html[lang=en] .setting-note{line-height:1.65}html[lang=en] .settings-content{min-height:235px}html[lang=en] .presets button{white-space:normal}html[lang=en] .safety-row{flex-wrap:wrap}html[lang=en] .summary-bar>.small.muted{font-size:10px}@media(max-width:480px){.presets{grid-template-columns:repeat(3,minmax(0,1fr))}.range-labels{font-size:9px;gap:10px}.range-labels>span:last-child{text-align:right}html[lang=en] .header-info{flex-direction:column;gap:4px}}
 
 .voice-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-top:10px;padding:7px 0;border-bottom:1px solid var(--border-color)}.voice-row>.small{font-size:10px}.balance-description{margin:9px 0}
+
+#waveform-wrap{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#waveform-wrap:has(#playhead:not([hidden])){cursor:ew-resize}
+@media(max-width:480px){.chart-card.level-card{display:block;height:auto}.level-card .meter-label{margin-top:8px}.level-card .level-note{margin-top:10px}}
 </style>
   <script>/* SPDX-License-Identifier: AGPL-3.0-only */
 (function () {
@@ -33,6 +37,10 @@
   function apply() {
     document.documentElement.dataset.theme = mode === 'auto' ? (media && media.matches ? 'dark' : 'light') : mode;
     document.documentElement.dataset.themeMode = mode;
+    const favicon = document.querySelector('link[rel="icon"]');
+    favicon.href = favicon.dataset[document.documentElement.dataset.theme];
+    const icon = document.getElementById('app-icon');
+    if (icon) icon.src = favicon.href;
     const control = document.getElementById('theme-mode');
     if (control) control.value = mode;
   }
@@ -54,7 +62,7 @@
 </head>
 <body>
   <header class="header">
-    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m5-12v18m5-15v12m5-9v6m4-5v4"/></svg>在线音频音量增强器<small id="app-version" translate="no">v1.0.0</small></h1>
+    <h1><img id="app-icon" width="24" height="24" alt="">在线音频音量增强器<small id="app-version" translate="no">v1.0.1</small></h1>
     <div class="header-info"><span class="privacy-state"><span class="status-dot"></span>浏览器本地处理 · 可离线使用</span></div>
   </header>
 
@@ -93,7 +101,7 @@
             <span class="waveform-empty" id="waveform-empty">选择音频后显示波形</span>
           </div>
           <div class="axis-labels"><span id="axis-start">00:00</span><span id="axis-mid">--:--</span><span id="axis-end">--:--</span></div>
-          <div class="chart-caption" id="waveform-caption">可点击波形定位试听位置</div>
+          <div class="chart-caption" id="waveform-caption">点击或拖动波形定位试听位置</div>
         </section>
         <section class="chart-card file-card" aria-labelledby="input-title">
           <div class="card-title"><h3 id="input-title">本地音频输入</h3></div>
@@ -120,7 +128,7 @@
         <div class="summary-bar"><h2 id="gain-title" class="blue">音量调节</h2><span class="small muted">降低或增强整段音频的音量</span><label class="switch-label push-right"><input id="boost-enabled" type="checkbox" checked>启用调节</label></div>
         <div class="panel-content settings-content">
           <div class="setting-label"><label for="gain-range">输出音量</label><strong class="gain-value blue"><span id="gain-display">150%</span> <small id="gain-db">+3.52 dB</small></strong></div>
-          <div class="range-row"><input id="gain-range" type="range" min="50" max="400" step="5" value="150" aria-label="输出音量百分比"><label class="number-field"><input id="gain-number" type="number" min="50" max="400" step="5" value="150" aria-label="输入输出音量百分比"><span>%</span></label></div>
+          <div class="range-row"><input id="gain-range" type="range" min="50" max="400" step="1" value="150" aria-label="输出音量百分比"><label class="number-field"><input id="gain-number" type="number" min="50" max="400" step="1" value="150" aria-label="输入输出音量百分比"><span>%</span></label></div>
           <div class="range-labels"><span>50% 最小音量</span><span>100% 原音量 · 400% 最大增强</span></div>
           <div class="presets" role="group" aria-label="音量调节预设"><button type="button" data-gain="50" aria-pressed="false">减半 <strong>50%</strong></button><button type="button" data-gain="100" aria-pressed="false">原音 <strong>100%</strong></button><button type="button" data-gain="150" class="selected" aria-pressed="true">适中 <strong>150%</strong></button><button type="button" data-gain="200" aria-pressed="false">强力 <strong>200%</strong></button><button type="button" data-gain="300" aria-pressed="false">极强 <strong>300%</strong></button></div>
           <p class="small muted setting-note">100% 保持原音量，低于 100% 降低音量，高于 100% 增强音量。可与音量均衡同时使用。</p>
@@ -548,7 +556,7 @@ self.onmessage = async function (event) {
     '系统就绪': 'Ready', '音频概览': 'Audio overview', '文件:': 'File:', '未选择': 'No file selected', '时长:': 'Duration:', '采样率:': 'Sample rate:', '声道:': 'Channels:',
     '等待载入音频': 'Waiting for audio', '音频波形': 'Waveform', '原始': 'Original', '处理后': 'Processed',
     '音频波形，载入音频后显示': 'Audio waveform, available after loading a file', '选择音频后显示波形': 'Load audio to display its waveform',
-    '可点击波形定位试听位置': 'Click the waveform to seek', '本地音频输入': 'Local audio input', '选择或拖入音频文件': 'Choose or drop an audio file',
+    '点击或拖动波形定位试听位置': 'Tap or drag the waveform to seek', '本地音频输入': 'Local audio input', '选择或拖入音频文件': 'Choose or drop an audio file',
     '拖放音频文件到这里': 'Drop an audio file here', '或点击选择本地文件': 'Or click to choose a local file', '点击或拖入另一个文件': 'Click or drop to replace the file',
     '单文件 ≤ 100 MB': 'Max. 100 MB per file', 'M4A / AAC / FLAC / AIF / AIFF 等': 'M4A / AAC / FLAC / AIF / AIFF, etc.',
     '音量分析': 'Level analysis', '指标': 'Metric', '峰值': 'Peak', '平均响度': 'Average level', '原始峰值': 'Original peak', '处理后峰值': 'Processed peak',
@@ -589,6 +597,7 @@ self.onmessage = async function (event) {
     '正在计算效果…': 'Processing…', '正在计算音频效果…': 'Processing audio…', '处理完成 · 可试听或下载': 'Ready to preview or download', '处理完成，可试听或下载': 'Ready to preview or download',
     '输出超过 0 dBFS，可能产生失真；建议启用峰值保护。': 'Output exceeds 0 dBFS and may clip. Enable peak protection.', '音频为静音，增强不会产生声音。': 'The audio is silent. Increasing volume cannot create sound.',
     '处理失败': 'Processing failed', 'MP3 输出已转换为 44,100 Hz。': 'MP3 output has been resampled to 44,100 Hz.', '导出完成': 'Export complete', '导出完成，文件已生成': 'Export complete. Your file is ready.',
+    '转换采样率后音频过大，请改用 WAV 或分段导出。': 'Resampling would exceed the audio size limit. Export as WAV or split the recording.',
     '导出已取消，可重新导出': 'Export cancelled. You can export again.', '已取消导出。': 'Export cancelled.', '增强均衡': 'boosted_leveled', '降低均衡': 'reduced_leveled', '音量增强': 'volume_boosted', '音量降低': 'volume_reduced',
     '本地示例_音量起伏.wav': 'local_demo_uneven_volume.wav', '示例由当前页面直接合成，可开启音量均衡试听强弱变化。': 'This demo is synthesized locally. Enable leveling to compare quiet and loud sections.',
     '一次处理一个文件，已选择第一个文件。': 'One file at a time. The first file has been selected.', '日志已清空。': 'Log cleared.',
@@ -670,7 +679,7 @@ self.onmessage = async function (event) {
     context: null, buffer: null, processed: null, inputAnalysis: null, outputAnalysis: null,
     fileName: '', fileSize: 0, loading: false, rendering: false, exporting: false,
     previewMode: 'processed', source: null, playing: false, offset: 0, startedAt: 0,
-    raf: 0, playRevision: 0, loadRevision: 0, renderRevision: 0, exportRevision: 0,
+    raf: 0, scrub: null, playRevision: 0, loadRevision: 0, renderRevision: 0, exportRevision: 0,
     downloadUrl: null, renderTimer: null, abortDecode: null, worker: null,
     jobId: 0, jobs: new Map(), unavailable: false
   };
@@ -710,7 +719,7 @@ self.onmessage = async function (event) {
     $('mode-original').disabled = !loaded;
     $('mode-processed').disabled = !loaded || !state.processed || state.rendering;
     $('seek-range').disabled = !loaded;
-    $('export-button').disabled = !loaded || !state.processed || state.rendering || state.exporting || state.loading;
+    $('export-button').disabled = locked || !loaded || !state.processed || state.rendering || state.loading;
     $('cancel-button').hidden = !state.exporting;
     $('export-button').hidden = state.exporting;
     for (const mode of ['original', 'processed']) { $('mode-' + mode).classList.toggle('selected', state.previewMode === mode); $('mode-' + mode).setAttribute('aria-pressed', String(state.previewMode === mode)); }
@@ -735,6 +744,7 @@ self.onmessage = async function (event) {
     state.worker.onerror = event => { const error = new Error('本地音频处理线程异常，请重新打开页面。'); for (const pending of state.jobs.values()) pending.reject(error); state.jobs.clear(); report(error); state.unavailable = true; updateControls(); event.preventDefault(); };
   }
   function job(op, payload, progress, transfer = []) {
+    if (state.unavailable) return Promise.reject(new Error('本地音频处理线程异常，请重新打开页面。'));
     return new Promise((resolve, reject) => { const id = ++state.jobId; state.jobs.set(id, { resolve, reject, progress }); try { state.worker.postMessage({ id, op, ...payload }, transfer); } catch (error) { state.jobs.delete(id); reject(error); } });
   }
   function cancelJobs(clear = false) { if (state.worker) state.worker.postMessage({ op: clear ? 'clear' : 'cancel' }); for (const pending of state.jobs.values()) pending.reject(abortError()); state.jobs.clear(); }
@@ -826,7 +836,7 @@ self.onmessage = async function (event) {
     scheduleRender(true);
   }
   async function loadFile(file) {
-    if (!file || state.exporting) return;
+    if (!file || state.exporting || state.unavailable) return;
     if (file.size > 100 * 1048576) { report(new Error('文件超过 100 MB 上限，请选择较小的音频。')); return; }
     if (!file.size) { report(new Error('文件为空，请选择有效的音频文件。')); return; }
     const revision = beginLoad();
@@ -849,7 +859,7 @@ self.onmessage = async function (event) {
     updateFile(); updateAnalysis('input', null); updateAnalysis('output', null); updateControls(); setStatus('系统就绪'); log('已清空音频。');
   }
   function setGain(value) {
-    value = clamp(Math.round(Number(value) || 100), 50, 400);
+    value = clamp(Math.round(value === '' ? 100 : Number(value)), 50, 400);
     $('gain-range').value = value; $('gain-number').value = value;
     const gainDb = 20 * Math.log10(value / 100);
     text($('gain-display'), value + '%'); text($('gain-db'), (gainDb > 0 ? '+' : '') + gainDb.toFixed(2) + ' dB');
@@ -892,11 +902,13 @@ self.onmessage = async function (event) {
     if (state.playing) state.raf = requestAnimationFrame(paintPlayback);
   }
   function stopPlayback(preserve = true) {
+    state.scrub = null;
     ++state.playRevision; const current = preserve ? position() : 0;
     if (state.source) { const source = state.source; state.source = null; source.onended = null; try { source.stop(); } catch (error) {} source.disconnect(); }
     state.playing = false; state.offset = current; cancelAnimationFrame(state.raf); paintPlayback(); updateControls();
   }
   async function startPlayback() {
+    state.scrub = null;
     const buffer = state.previewMode === 'original' ? state.buffer : state.processed; if (!buffer || state.loading) return;
     const revision = ++state.playRevision;
     try {
@@ -906,12 +918,36 @@ self.onmessage = async function (event) {
       state.source = source; state.startedAt = context.currentTime - state.offset; state.playing = true;
       source.onended = () => { if (state.source !== source) return; state.source = null; source.disconnect(); state.playing = false; state.offset = 0; cancelAnimationFrame(state.raf); paintPlayback(); updateControls(); };
       source.start(0, state.offset); updateControls(); paintPlayback();
-    } catch (error) { state.playing = false; updateControls(); report(error); }
+    } catch (error) { if (revision === state.playRevision) { stopPlayback(true); report(error); } }
   }
   function setPreviewMode(mode) { const playing = state.playing; stopPlayback(true); state.previewMode = mode; updateControls(); if (playing) startPlayback(); }
-  function seek(fraction) { if (!state.buffer) return; const playing = state.playing; stopPlayback(false); state.offset = clamp(fraction, 0, 1) * state.buffer.duration; paintPlayback(); if (playing) startPlayback(); }
+  function seek(fraction) {
+    if (!state.inputAnalysis) return;
+    const playing = state.playing;
+    stopPlayback(false);
+    state.offset = clamp(fraction, 0, 1) * state.buffer.duration;
+    paintPlayback();
+    if (playing && state.offset < state.buffer.duration) startPlayback();
+  }
+  // Preview the position while dragging. Recreate the one-shot audio source only on release.
+  const waveform = $('waveform-wrap');
+  function moveScrub(event) {
+    if (state.scrub?.id !== event.pointerId) return;
+    const rect = waveform.getBoundingClientRect();
+    if (!rect.width) return;
+    state.offset = clamp((event.clientX - rect.left) / rect.width, 0, 1) * state.buffer.duration;
+    paintPlayback();
+  }
+  function finishScrub(event) {
+    const scrub = state.scrub;
+    if (!scrub || scrub.id !== event.pointerId) return;
+    if (event.type === 'pointerup') moveScrub(event);
+    else { state.offset = scrub.offset; paintPlayback(); }
+    state.scrub = null;
+    if (scrub.resume && state.offset < state.buffer.duration) startPlayback();
+  }
   async function exportAudio() {
-    if (!state.processed || state.rendering || state.exporting) return;
+    if (!state.processed || state.rendering || state.exporting || state.unavailable) return;
     const revision = ++state.exportRevision;
     state.exporting = true; updateControls(); clearDownload();
     $('progress-area').hidden = false; $('export-progress').value = 0; text($('progress-text'), '准备导出…');
@@ -919,8 +955,12 @@ self.onmessage = async function (event) {
     setStatus('正在导出 ' + format.toUpperCase() + '…', 'busy'); log('开始本地编码 ' + format.toUpperCase() + '。');
     try {
       let buffer = state.processed;
-      if (format === 'mp3' && ![8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000].includes(buffer.sampleRate)) {
-        const offline = new OfflineAudioContext(buffer.numberOfChannels, Math.ceil(buffer.duration * 44100), 44100), source = offline.createBufferSource(); source.buffer = buffer; source.connect(offline.destination); source.start(); buffer = await offline.startRendering();
+      // Only MPEG-1 sample rates support all three selectable MP3 bitrates.
+      if (format === 'mp3' && ![32000, 44100, 48000].includes(buffer.sampleRate)) {
+        const frames = Math.ceil(buffer.duration * 44100);
+        if (frames * buffer.numberOfChannels * 4 > 384 * 1048576) throw new Error('转换采样率后音频过大，请改用 WAV 或分段导出。');
+        const offline = new OfflineAudioContext(buffer.numberOfChannels, frames, 44100), source = offline.createBufferSource();
+        source.buffer = buffer; source.connect(offline.destination); source.start(); buffer = await offline.startRendering();
         if (revision !== state.exportRevision) return; log('MP3 输出已转换为 44,100 Hz。', '提示');
       }
       const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c).slice());
@@ -965,7 +1005,16 @@ self.onmessage = async function (event) {
   $('play-button').addEventListener('click', () => state.playing ? stopPlayback(true) : startPlayback()); $('stop-button').addEventListener('click', () => stopPlayback(false));
   $('mode-original').addEventListener('click', () => setPreviewMode('original')); $('mode-processed').addEventListener('click', () => setPreviewMode('processed'));
   $('seek-range').addEventListener('input', event => seek(Number(event.target.value) / 1000));
-  $('waveform-wrap').addEventListener('click', event => { const rect = $('waveform-wrap').getBoundingClientRect(); seek((event.clientX - rect.left) / rect.width); });
+  waveform.addEventListener('pointerdown', event => {
+    if (!state.inputAnalysis || !event.isPrimary || event.button !== 0 || state.scrub) return;
+    waveform.setPointerCapture(event.pointerId);
+    const resume = state.playing;
+    stopPlayback(true);
+    state.scrub = { id: event.pointerId, resume, offset: state.offset };
+    moveScrub(event);
+  });
+  waveform.addEventListener('pointermove', moveScrub);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) waveform.addEventListener(type, finishScrub);
   $('export-button').addEventListener('click', exportAudio); $('cancel-button').addEventListener('click', cancelExport);
   $('export-format').addEventListener('change', () => {
     $('export-quality').replaceChildren();

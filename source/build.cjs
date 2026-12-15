@@ -9,8 +9,11 @@ const read = name => fs.readFileSync(path.resolve(__dirname, name), 'utf8').repl
 const script = source => source.replace(/<\/script/gi, '<\\/script');
 const hash = content => `'sha256-${createHash('sha256').update(content).digest('base64')}'`;
 const wasm = fs.readFileSync(require.resolve('@ffmpeg/core/wasm'));
+const icon = file => 'data:image/svg+xml,' + encodeURIComponent(read('../screenshots/' + file).trim());
 const parts = {
   VERSION: version,
+  ICON_LIGHT: icon('icon.svg'),
+  ICON_DARK: icon('icon-dark.svg'),
   CSS: read('styles.css'),
   THEME: script(read('theme.js')),
   I18N: script(read('i18n.js')),
