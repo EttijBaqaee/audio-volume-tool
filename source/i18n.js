@@ -56,7 +56,7 @@
     '处理失败': 'Processing failed', 'MP3 输出已转换为 44,100 Hz。': 'MP3 output has been resampled to 44,100 Hz.', '导出完成': 'Export complete', '导出完成，文件已生成': 'Export complete. Your file is ready.',
     '转换采样率后音频过大，请改用 WAV 或分段导出。': 'Resampling would exceed the audio size limit. Export as WAV or split the recording.',
     '导出已取消，可重新导出': 'Export cancelled. You can export again.', '已取消导出。': 'Export cancelled.', '增强均衡': 'boosted_leveled', '降低均衡': 'reduced_leveled', '音量增强': 'volume_boosted', '音量降低': 'volume_reduced',
-    '本地示例_音量起伏.wav': 'local_demo_uneven_volume.wav', '示例由当前页面直接合成，可开启音量均衡试听强弱变化。': 'This demo is synthesized locally. Enable leveling to compare quiet and loud sections.',
+    '三次提示音中，第二次最响。开启音量均衡，听听音量差距的变化。': 'The second of the three chimes is the loudest. Enable leveling to hear how the gap narrows.',
     '一次处理一个文件，已选择第一个文件。': 'One file at a time. The first file has been selected.', '日志已清空。': 'Log cleared.',
     '系统就绪。选择音频后即可增强或均衡音量。': 'Ready. Choose audio to adjust or level its volume.',
     '当前浏览器不支持本地处理线程，请使用新版 Chrome、Edge 或 Firefox。': 'Local workers are unavailable. Please use a modern Chrome, Edge, or Firefox browser.',

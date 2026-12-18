@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="调整音量、均衡响度、突出人声，试听后导出 MP3 或 WAV。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BIX0ZeHCcS+s+n/BjzbQGztg0QlHVvL+gySkyFyGfro=' 'sha256-aT9MtCFgitCyk9zBfY9JaMb+T0y2TEOdlUmbJThp5GY=' 'sha256-l7u7vvfhhV5KOW/jPlKm//26WpL2J08iagbkp+6EeBE=' 'wasm-unsafe-eval'; style-src 'sha256-s85nMjZy8sZFFln0X2XyDZ0MBNEpbfiX/Oslaz8gVUA='; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BIX0ZeHCcS+s+n/BjzbQGztg0QlHVvL+gySkyFyGfro=' 'sha256-to72gKZUTjSoXMwdkvBlcIHO0IKPg2uEWMW+IuCQRmg=' 'sha256-bHfSLTyeOmiGWBvps8Iar7vovAB3umi91Im5Ngk9p3w=' 'wasm-unsafe-eval'; style-src 'sha256-s85nMjZy8sZFFln0X2XyDZ0MBNEpbfiX/Oslaz8gVUA='; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" data-light="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22volume-lift-light-title%22%3E%0A%20%20%3Ctitle%20id%3D%22volume-lift-light-title%22%3E%E9%9F%B3%E9%87%8F%E5%A2%9E%E5%BC%BA%20%C2%B7%20Volume%20Lift%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23154bcc%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23fff%22%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%2216%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%2232%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%2245%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20fill%3D%22%2373ffe3%22%3E%0A%20%20%20%20%3Crect%20x%3D%2233%22%20y%3D%2228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" data-dark="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22volume-lift-dark-title%22%3E%0A%20%20%3Ctitle%20id%3D%22volume-lift-dark-title%22%3E%E9%9F%B3%E9%87%8F%E5%A2%9E%E5%BC%BA%20%C2%B7%20Volume%20Lift%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23438dee%22%2F%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2215%22%20fill%3D%22%23103882%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23f3f9ff%22%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%2216%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%2232%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%2245%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20fill%3D%22%235bffe1%22%3E%0A%20%20%20%20%3Crect%20x%3D%2233%22%20y%3D%2228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2224%22%20rx%3D%224%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
   <title>在线音频音量增强器</title>
@@ -62,7 +62,7 @@
 </head>
 <body>
   <header class="header">
-    <h1><img id="app-icon" width="24" height="24" alt="">在线音频音量增强器<small id="app-version" translate="no">v1.0.1</small></h1>
+    <h1><img id="app-icon" width="24" height="24" alt="">在线音频音量增强器<small id="app-version" translate="no">v1.0.2</small></h1>
     <div class="header-info"><span class="privacy-state"><span class="status-dot"></span>浏览器本地处理 · 可离线使用</span></div>
   </header>
 
@@ -167,6 +167,213 @@
   </main>
   <footer><span>在线音频音量增强器</span><a href="https://github.com/EttijBaqaee/audio-volume-tool" target="_blank" rel="noopener noreferrer">源代码 · AGPL-3.0</a></footer>
   <noscript>请启用 JavaScript。所有音频处理都在浏览器本地完成。</noscript>
+  <script type="text/plain" id="demo-license">Pixie Dust — The Android Open Source Project (Apache-2.0)
+https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/sounds/notifications/pixiedust.ogg
+The original recording is embedded unchanged. The demo repeats it at three volume levels.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</script>
+  <script type="text/plain" id="demo-audio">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</script>
   <script type="text/plain" id="audio-worker-source">/* SPDX-License-Identifier: AGPL-3.0-only */
 /* Local audio DSP. No network or persistent file storage. */
 (function (root, factory) {
@@ -599,7 +806,7 @@ self.onmessage = async function (event) {
     '处理失败': 'Processing failed', 'MP3 输出已转换为 44,100 Hz。': 'MP3 output has been resampled to 44,100 Hz.', '导出完成': 'Export complete', '导出完成，文件已生成': 'Export complete. Your file is ready.',
     '转换采样率后音频过大，请改用 WAV 或分段导出。': 'Resampling would exceed the audio size limit. Export as WAV or split the recording.',
     '导出已取消，可重新导出': 'Export cancelled. You can export again.', '已取消导出。': 'Export cancelled.', '增强均衡': 'boosted_leveled', '降低均衡': 'reduced_leveled', '音量增强': 'volume_boosted', '音量降低': 'volume_reduced',
-    '本地示例_音量起伏.wav': 'local_demo_uneven_volume.wav', '示例由当前页面直接合成，可开启音量均衡试听强弱变化。': 'This demo is synthesized locally. Enable leveling to compare quiet and loud sections.',
+    '三次提示音中，第二次最响。开启音量均衡，听听音量差距的变化。': 'The second of the three chimes is the loudest. Enable leveling to hear how the gap narrows.',
     '一次处理一个文件，已选择第一个文件。': 'One file at a time. The first file has been selected.', '日志已清空。': 'Log cleared.',
     '系统就绪。选择音频后即可增强或均衡音量。': 'Ready. Choose audio to adjust or level its volume.',
     '当前浏览器不支持本地处理线程，请使用新版 Chrome、Edge 或 Firefox。': 'Local workers are unavailable. Please use a modern Chrome, Edge, or Firefox browser.',
@@ -835,7 +1042,7 @@ self.onmessage = async function (event) {
     text($('export-note'), '切换原始音频和处理后音频，对比音量。');
     scheduleRender(true);
   }
-  async function loadFile(file) {
+  async function loadFile(file, isDemo = false) {
     if (!file || state.exporting || state.unavailable) return;
     if (file.size > 100 * 1048576) { report(new Error('文件超过 100 MB 上限，请选择较小的音频。')); return; }
     if (!file.size) { report(new Error('文件为空，请选择有效的音频文件。')); return; }
@@ -845,7 +1052,14 @@ self.onmessage = async function (event) {
       let buffer;
       try { buffer = await getContext().decodeAudioData(data); }
       catch (error) { if (revision !== state.loadRevision) return; buffer = await fallbackDecode(file, revision); }
-      await adoptBuffer(buffer, file.name, file.size, revision);
+      if (revision !== state.loadRevision) return;
+      if (isDemo) {
+        const demo = makeDemo(buffer);
+        await adoptBuffer(demo, 'Pixie Dust.wav', demo.length * demo.numberOfChannels * 2 + 44, revision);
+        if (revision === state.loadRevision) log('三次提示音中，第二次最响。开启音量均衡，听听音量差距的变化。');
+      } else {
+        await adoptBuffer(buffer, file.name, file.size, revision);
+      }
     } catch (error) {
       if (revision !== state.loadRevision || error.name === 'AbortError') return;
       state.loading = false; state.buffer = null; state.inputAnalysis = null; updateFile(); updateControls(); text($('file-state'), '载入失败'); text($('level-note'), '请检查音频是否损坏或受加密保护。'); report(error);
@@ -981,15 +1195,27 @@ self.onmessage = async function (event) {
     finally { if (revision === state.exportRevision) { state.exporting = false; $('progress-area').hidden = true; updateControls(); } }
   }
   function cancelExport() { ++state.exportRevision; cancelJobs(); state.exporting = false; $('progress-area').hidden = true; updateControls(); setStatus('导出已取消，可重新导出'); log('已取消导出。', '提示'); }
-  async function loadDemo() {
-    if (state.exporting) return;
-    const revision = beginLoad();
+  function makeDemo(chime) {
+    const samples = chime.getChannelData(0); // Pixie Dust is mono.
+    const interval = 3 * chime.sampleRate;
+    const levels = [.10, .50, .24]; // Leave headroom for the default 150% gain.
+    const demo = getContext().createBuffer(1, interval * levels.length, chime.sampleRate);
+    const output = demo.getChannelData(0);
+    let peak = 0;
+    for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+    if (!peak || samples.length > interval) throw new Error('音频不包含有效采样。');
+    levels.forEach((level, index) => {
+      const gain = level / peak, start = index * interval;
+      for (let i = 0; i < samples.length; i++) output[start + i] = samples[i] * gain;
+    });
+    return demo;
+  }
+  function loadDemo() {
+    if (state.exporting || state.unavailable) return;
     try {
-      const sampleRate = 44100, duration = 9, buffer = getContext().createBuffer(2, sampleRate * duration, sampleRate);
-      for (let c = 0; c < 2; c++) { const channel = buffer.getChannelData(c); for (let i = 0; i < channel.length; i++) { const t = i / sampleRate; const amplitude = t < 3 ? .035 : t < 6 ? .32 : .085; const envelope = Math.min(1, t * 12, (duration - t) * 12); const pulse = .78 + .22 * Math.sin(2 * Math.PI * .8 * t); channel[i] = (Math.sin(2 * Math.PI * (220 + 55 * c) * t) + .3 * Math.sin(2 * Math.PI * 440 * t)) * amplitude * envelope * pulse; } }
-      await adoptBuffer(buffer, window.AudioI18n.translate('本地示例_音量起伏.wav'), buffer.length * 4 + 44, revision);
-      log('示例由当前页面直接合成，可开启音量均衡试听强弱变化。');
-    } catch (error) { if (revision === state.loadRevision) { state.loading = false; updateControls(); report(error); } }
+      const bytes = Uint8Array.from(atob($('demo-audio').textContent), c => c.charCodeAt(0));
+      return loadFile(new File([bytes], 'pixiedust.ogg', { type: 'audio/ogg' }), true);
+    } catch (error) { report(error); }
   }
   $('choose-file').addEventListener('click', () => $('file-input').click());
   $('drop-zone').addEventListener('click', () => $('file-input').click());

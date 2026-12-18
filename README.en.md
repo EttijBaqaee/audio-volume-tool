@@ -1,10 +1,10 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> Online Audio Volume Booster · 1.0.1
+# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> Online Audio Volume Booster · 1.0.2
 
 [![简体中文](https://img.shields.io/badge/简体中文-Readme-lightgrey)](README.md) [![English](https://img.shields.io/badge/English-Current-blue)](README.en.md)
 
 Online Audio Volume Booster is a single HTML file that works offline. Turn up an entire recording or even out the levels of two speakers. Compare the result with the original in your browser, then export an MP3 or WAV.
 
-**[Download the standalone HTML (v1.0.1, 14.05 MB)](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.1/audio-volume-tool-v1.0.1.html)** · [All releases](https://github.com/EttijBaqaee/audio-volume-tool/releases)
+**[Download the standalone HTML (v1.0.2, 14.09 MB)](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.2/audio-volume-tool-v1.0.2.html)** · [All releases](https://github.com/EttijBaqaee/audio-volume-tool/releases)
 
 - **Volume adjustment:** set the gain from 50% to 400%. Peak protection is on by default.
 - **Volume leveling:** choose Gentle, Standard, or Strong to reduce differences between quiet and loud passages.
@@ -14,10 +14,17 @@ Online Audio Volume Booster is a single HTML file that works offline. Turn up an
 
 **Quick navigation**
 
-- **Overview:** [Release notes](#release-1-0-1) · [Interface preview](#section-1)
+- **Overview:** [Release notes](#release-1-0-2) · [Interface preview](#section-1)
 - **Use the tool:** [Quick start](#section-2) · [Volume and voice settings](#section-3) · [Formats and export](#section-4)
 - **Maintenance:** [Build from source](#section-5) · [Troubleshooting](#section-6)
 - **Legal:** [License](#section-7) · [Privacy notice](#section-8) · [Disclaimer](#section-9)
+
+<a id="release-1-0-2"></a>
+
+## What's new in 1.0.2
+
+- **AOSP notification sound:** the built-in demo now uses the Android Open Source Project's Pixie Dust notification sound instead of the previous synthetic tones. It plays three times over nine seconds—soft, loud, then medium—so leveling still offers a clear quiet-versus-loud comparison.
+- **Offline license:** the original recording and Apache 2.0 license are embedded in the standalone page, with updated [third-party notices](THIRD_PARTY_NOTICES.md).
 
 <a id="release-1-0-1"></a>
 
@@ -40,17 +47,17 @@ Online Audio Volume Booster is a single HTML file that works offline. Turn up an
 ## Interface preview
 
 <p align="center">
-  <img src="screenshots/en-light.png" alt="Demo waveform, original and processed levels, volume controls, and export options" width="100%" />
+  <img src="screenshots/en-dark.png" alt="Dark-mode interface showing the demo waveform, original and processed levels, volume controls, and export options" width="100%" />
 </p>
 
-[Chinese, light mode](screenshots/zh-light.png) · [Chinese, dark mode](screenshots/zh-dark.png)
+[English, light mode](screenshots/en-light.png) · [Chinese, light mode](screenshots/zh-light.png) · [Chinese, dark mode](screenshots/zh-dark.png)
 
 <a id="section-2"></a>
 
 ## Quick start
 
 1. Download the `.html` asset from [Releases](https://github.com/EttijBaqaee/audio-volume-tool/releases) and open it in a modern browser. You don't need Node.js or the source archive.
-2. Drop one audio file onto the page or select **Load demo**. The nine-second demo starts quietly and is loudest in the middle three seconds.
+2. Drop one audio file onto the page or select **Load demo**. The nine-second demo plays the Android Open Source Project’s **Pixie Dust** chime three times: soft, loud, then medium.
 3. Set the volume to **100%**, select **Enable leveling**, and choose **Standard**. Click or drag the waveform to seek. Switch between **Original audio** and **Processed audio** to hear how the quiet and loud passages change.
 4. Adjust the volume to taste, select the format and quality, then choose **Process & download**. If the download doesn't start, select **Download again**.
 
@@ -111,7 +118,7 @@ The default 150% volume boosts the whole recording. Set it to 100%, turn on leve
 
 ## License
 
-Original code: [AGPL-3.0-only](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for FFmpeg and lamejs / LAME versions, sources and licenses.
+Original code: [AGPL-3.0-only](LICENSE). The Pixie Dust chime is licensed under [Apache-2.0](licenses/Apache-2.0.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) for the recording, FFmpeg and lamejs / LAME sources and licenses.
 
 <a id="section-8"></a>
 

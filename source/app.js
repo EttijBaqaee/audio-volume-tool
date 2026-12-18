@@ -164,7 +164,7 @@
     text($('export-note'), '切换原始音频和处理后音频，对比音量。');
     scheduleRender(true);
   }
-  async function loadFile(file) {
+  async function loadFile(file, isDemo = false) {
     if (!file || state.exporting || state.unavailable) return;
     if (file.size > 100 * 1048576) { report(new Error('文件超过 100 MB 上限，请选择较小的音频。')); return; }
     if (!file.size) { report(new Error('文件为空，请选择有效的音频文件。')); return; }
@@ -174,7 +174,14 @@
       let buffer;
       try { buffer = await getContext().decodeAudioData(data); }
       catch (error) { if (revision !== state.loadRevision) return; buffer = await fallbackDecode(file, revision); }
-      await adoptBuffer(buffer, file.name, file.size, revision);
+      if (revision !== state.loadRevision) return;
+      if (isDemo) {
+        const demo = makeDemo(buffer);
+        await adoptBuffer(demo, 'Pixie Dust.wav', demo.length * demo.numberOfChannels * 2 + 44, revision);
+        if (revision === state.loadRevision) log('三次提示音中，第二次最响。开启音量均衡，听听音量差距的变化。');
+      } else {
+        await adoptBuffer(buffer, file.name, file.size, revision);
+      }
     } catch (error) {
       if (revision !== state.loadRevision || error.name === 'AbortError') return;
       state.loading = false; state.buffer = null; state.inputAnalysis = null; updateFile(); updateControls(); text($('file-state'), '载入失败'); text($('level-note'), '请检查音频是否损坏或受加密保护。'); report(error);
@@ -310,15 +317,27 @@
     finally { if (revision === state.exportRevision) { state.exporting = false; $('progress-area').hidden = true; updateControls(); } }
   }
   function cancelExport() { ++state.exportRevision; cancelJobs(); state.exporting = false; $('progress-area').hidden = true; updateControls(); setStatus('导出已取消，可重新导出'); log('已取消导出。', '提示'); }
-  async function loadDemo() {
-    if (state.exporting) return;
-    const revision = beginLoad();
+  function makeDemo(chime) {
+    const samples = chime.getChannelData(0); // Pixie Dust is mono.
+    const interval = 3 * chime.sampleRate;
+    const levels = [.10, .50, .24]; // Leave headroom for the default 150% gain.
+    const demo = getContext().createBuffer(1, interval * levels.length, chime.sampleRate);
+    const output = demo.getChannelData(0);
+    let peak = 0;
+    for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+    if (!peak || samples.length > interval) throw new Error('音频不包含有效采样。');
+    levels.forEach((level, index) => {
+      const gain = level / peak, start = index * interval;
+      for (let i = 0; i < samples.length; i++) output[start + i] = samples[i] * gain;
+    });
+    return demo;
+  }
+  function loadDemo() {
+    if (state.exporting || state.unavailable) return;
     try {
-      const sampleRate = 44100, duration = 9, buffer = getContext().createBuffer(2, sampleRate * duration, sampleRate);
-      for (let c = 0; c < 2; c++) { const channel = buffer.getChannelData(c); for (let i = 0; i < channel.length; i++) { const t = i / sampleRate; const amplitude = t < 3 ? .035 : t < 6 ? .32 : .085; const envelope = Math.min(1, t * 12, (duration - t) * 12); const pulse = .78 + .22 * Math.sin(2 * Math.PI * .8 * t); channel[i] = (Math.sin(2 * Math.PI * (220 + 55 * c) * t) + .3 * Math.sin(2 * Math.PI * 440 * t)) * amplitude * envelope * pulse; } }
-      await adoptBuffer(buffer, window.AudioI18n.translate('本地示例_音量起伏.wav'), buffer.length * 4 + 44, revision);
-      log('示例由当前页面直接合成，可开启音量均衡试听强弱变化。');
-    } catch (error) { if (revision === state.loadRevision) { state.loading = false; updateControls(); report(error); } }
+      const bytes = Uint8Array.from(atob($('demo-audio').textContent), c => c.charCodeAt(0));
+      return loadFile(new File([bytes], 'pixiedust.ogg', { type: 'audio/ogg' }), true);
+    } catch (error) { report(error); }
   }
   $('choose-file').addEventListener('click', () => $('file-input').click());
   $('drop-zone').addEventListener('click', () => $('file-input').click());

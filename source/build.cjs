@@ -18,6 +18,8 @@ const parts = {
   THEME: script(read('theme.js')),
   I18N: script(read('i18n.js')),
   APP: script(read('app.js')),
+  DEMO: fs.readFileSync(path.join(__dirname, 'pixiedust.ogg')).toString('base64'),
+  DEMO_LICENSE: script(read('../licenses/Apache-2.0.txt')),
   WORKER: script([read('dsp.js'), read(require.resolve('@breezystack/lamejs')), read('worker.js')].join('\n')),
   DECODER: script([read(require.resolve('@ffmpeg/core')), read('decoder.js')].join('\n')),
   WASM: gzipSync(wasm, { level: 9 }).toString('base64')

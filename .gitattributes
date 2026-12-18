@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.ogg binary
 *.wasm binary
 index.html linguist-generated=true -diff
 licenses/** -text -whitespace

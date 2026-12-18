@@ -1,10 +1,10 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> 在线音频音量增强器 · 1.0.1
+# <picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/icon-dark.svg"><img src="screenshots/icon.svg" alt="" width="32" height="32" align="absmiddle" /></picture> 在线音频音量增强器 · 1.0.2
 
 [![简体中文](https://img.shields.io/badge/简体中文-当前页面-blue)](README.md) [![English](https://img.shields.io/badge/English-Readme-lightgrey)](README.en.md)
 
 在线音频音量增强器是一款可以离线使用的单文件工具。录音整体偏轻时，可以提高整段音量；两位说话人的音量相差太大时，可以单独开启均衡。用浏览器打开，试听满意后即可导出 MP3 或 WAV。
 
-**[下载单文件 HTML（v1.0.1，14.05 MB）](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.1/audio-volume-tool-v1.0.1.html)** · [所有版本](https://github.com/EttijBaqaee/audio-volume-tool/releases)
+**[下载单文件 HTML（v1.0.2，14.09 MB）](https://github.com/EttijBaqaee/audio-volume-tool/releases/download/v1.0.2/audio-volume-tool-v1.0.2.html)** · [所有版本](https://github.com/EttijBaqaee/audio-volume-tool/releases)
 
 - **整段音量调节**：在 50%–400% 之间调整增益，默认开启峰值保护。
 - **音量均衡**：轻柔、标准、明显三档，缩小轻声和大声片段之间的差距。
@@ -14,10 +14,17 @@
 
 **快速导航**
 
-- **了解项目**：[更新说明](#release-1-0-1) · [界面预览](#section-1)
+- **了解项目**：[更新说明](#release-1-0-2) · [界面预览](#section-1)
 - **使用工具**：[快速上手](#section-2) · [音量与人声设置](#section-3) · [格式与导出](#section-4)
 - **维护与排查**：[从源码构建](#section-5) · [常见问题](#section-6)
 - **项目条款**：[开源许可](#section-7) · [隐私说明](#section-8) · [免责声明](#section-9)
+
+<a id="release-1-0-2"></a>
+
+## 1.0.2 更新说明
+
+- **换用 AOSP 通知音**：内置示例由原先的合成音改为 Android 开源项目的 Pixie Dust 通知音。9 秒内响三次，依次为轻、最响、适中，仍可用音量均衡对比轻重片段。
+- **离线许可**：原始录音和 Apache 2.0 许可内嵌在单文件页面中，并更新了[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 <a id="release-1-0-1"></a>
 
@@ -40,17 +47,17 @@
 ## 界面预览
 
 <p align="center">
-  <img src="screenshots/zh-light.png" alt="内置示例的波形、原始与处理后电平、音量设置和导出选项" width="100%" />
+  <img src="screenshots/zh-dark.png" alt="深色界面中的内置示例波形、原始与处理后电平、音量设置和导出选项" width="100%" />
 </p>
 
-[中文深色界面](screenshots/zh-dark.png) · [英文浅色界面](screenshots/en-light.png)
+[中文浅色界面](screenshots/zh-light.png) · [英文浅色界面](screenshots/en-light.png) · [英文深色界面](screenshots/en-dark.png)
 
 <a id="section-2"></a>
 
 ## 快速上手
 
 1. 在 [Releases](https://github.com/EttijBaqaee/audio-volume-tool/releases) 下载以 `.html` 结尾的附件，用新版浏览器打开。直接使用无需安装 Node.js 或下载源码包。
-2. 拖入一个音频文件，或点击 **载入示例**。示例共 9 秒，前 3 秒较轻，中间 3 秒最响。
+2. 拖入一个音频文件，或点击 **载入示例**。9 秒内，Android 开源项目的 **Pixie Dust** 提示音会响三次：第一次较轻，第二次最响，第三次音量适中。
 3. 将输出音量设为 **100%**，勾选 **启用均衡**，选择 **标准**。点击或拖动波形，在 **原始音频** 和 **处理后音频** 之间切换，听听轻重片段的差别。
 4. 调整到合适的音量，选择输出格式和音质，点击 **处理并下载**。若浏览器未自动保存，点击 **重新下载**。
 
@@ -111,7 +118,7 @@ npm run build
 
 ## 开源许可
 
-原创代码采用 [AGPL-3.0-only](LICENSE)。FFmpeg 和 lamejs / LAME 的版本、源码和许可证见[第三方声明](THIRD_PARTY_NOTICES.md)。
+原创代码采用 [AGPL-3.0-only](LICENSE)。示例提示音 Pixie Dust 采用 [Apache-2.0](licenses/Apache-2.0.txt)。音源及 FFmpeg、lamejs / LAME 的来源和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 <a id="section-8"></a>
 

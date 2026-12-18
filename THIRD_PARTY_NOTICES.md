@@ -2,6 +2,13 @@
 
 Original application code is licensed under AGPL-3.0-only. This does not replace the licenses of the following unmodified components.
 
+## Pixie Dust notification sound
+
+- Source: [The Android Open Source Project — pixiedust.ogg](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/sounds/notifications/pixiedust.ogg).
+- License: [Apache-2.0](licenses/Apache-2.0.txt), as specified for `frameworks_notifications_sounds` in [AOSP's audio package](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/sounds/Android.bp).
+- `source/pixiedust.ogg` is embedded unchanged alongside the license in the standalone HTML. The demo repeats the decoded sound at three different volume levels in memory.
+- SHA-256: `e325e573e3e5d66c4ea3b6b33dcc5fbde30d849632aadf958cec0e5662f025dd`.
+
 ## FFmpeg WebAssembly
 
 - Package: `@ffmpeg/core` 0.12.10, single-thread UMD build.
